@@ -3,7 +3,7 @@ import json, pathlib, numpy as np, torch, imagehash
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModel
 R = pathlib.Path(__file__).resolve().parents[1]
-rows = json.load(open(R/"work/index.json", encoding="utf8"))
+rows = json.load(open(R/"data/cache/index.json", encoding="utf8"))
 proc = AutoImageProcessor.from_pretrained("facebook/dinov2-small", use_fast=False)
 m = AutoModel.from_pretrained("facebook/dinov2-small").eval()
 ph, em = [], []
@@ -15,5 +15,5 @@ with torch.no_grad():
         x = proc(images=im.resize((448, 224), Image.BICUBIC), do_resize=False, do_center_crop=False, return_tensors="pt")
         e = m(**x).last_hidden_state[:, 0]
         em.append(torch.nn.functional.normalize(e, dim=1)[0].numpy())
-np.savez(R/"work/features.npz", ids=[r["sample_id"] for r in rows], phash=np.array(ph), dino=np.array(em))
+np.savez(R/"data/cache/features.npz", ids=[r["sample_id"] for r in rows], phash=np.array(ph), dino=np.array(em))
 print("DONE", len(rows), "ảnh; trùng SHA:", len(rows) - len({r["sha256"] for r in rows}))

@@ -1,5 +1,28 @@
 # Day 16 · Đề D · Tìm lỗ hổng độ phủ bị che bởi ảnh gần trùng
 
+Nhóm `NHOM-D-DAO-QUANG-TUAN` · [submission.json](submission.json) · [data_manifest.csv](data_manifest.csv)
+
+Bài gồm hai phần: **(1) phép thử có kiểm soát** trên 9 ảnh mô phỏng đã biết đáp án, để biết bộ dò bắt được biến đổi nào; **(2) thí nghiệm chính** trên 150 ảnh KITTI thật, để tìm lỗ hổng độ phủ. Mọi số trong bảng kết quả chính là của phần 2.
+
+## Cấu trúc thư mục
+
+```text
+README.md               báo cáo (tệp này)
+submission.json         cấu hình thử nghiệm theo mẫu
+data_manifest.csv       209 mẫu: 150 pool, 50 dev, 9 test (mô phỏng)
+run_all.py              chạy lại toàn bài
+requirements.txt
+src/                    01-07 theo thứ tự chạy, validate.py, công cụ phụ
+evidence/
+  quota.csv  observations.csv  pairs.csv     ba bảng theo mẫu
+  details/              protocol đã khóa, nhãn cặp, GPS, số liệu, phép thử kiểm soát
+  figures/              ảnh minh họa thu nhỏ
+data/
+  cache/                đặc trưng + chỉ mục, chạy lại không cần tải ảnh
+  controlled/           9 ảnh mô phỏng, đáp án, nguồn gốc
+  raw/                  ảnh KITTI (không nộp, tải bằng 01_fetch_kitti.py)
+```
+
 ## Kết quả trong 1 phút
 
 | Câu hỏi | Trước khi gộp (đếm ảnh) | Sau khi gộp (đếm cảnh đã xác minh) |
@@ -44,7 +67,8 @@ Ba điều rút ra:
 - **Nguồn:** KITTI Raw synced, camera màu trái, lấy từ [AWS Open Data](https://registry.opendata.aws/kitti/). Trang này ghi không cần tài khoản AWS.
 - **Giấy phép:** CC BY-NC-SA 3.0; trang KITTI ghi chỉ dùng cho mục đích học thuật. Mục đích ở đây là lab học tập, phi thương mại.
 - **Ghi nguồn:** Geiger, Lenz, Stiller, Urtasun, *Vision meets Robotics: The KITTI Dataset*, IJRR 2013.
-- **Riêng tư:** ảnh gốc có người và biển số. Bài nộp không kèm ảnh gốc (`data/`, `work/sheets/` nằm trong `.gitignore`). Ảnh minh họa thu nhỏ còn 420 px và ghi nguồn. `share_allowed=yes` nghĩa là được chia sẻ theo đúng giấy phép, gồm ghi nguồn, phi thương mại và chia sẻ tương tự.
+- **Riêng tư:** ảnh gốc có người và biển số. Bài nộp không kèm ảnh KITTI gốc (`data/raw/`, `data/review_sheets/` nằm trong `.gitignore`). Ảnh minh họa thu nhỏ còn 420 px và ghi nguồn. `share_allowed=yes` nghĩa là được chia sẻ theo đúng giấy phép, gồm ghi nguồn, phi thương mại và chia sẻ tương tự.
+- **Bộ kiểm soát:** 9 ảnh từ 4 cảnh tạo bằng ImageGen, biến đổi tất định; nguồn và prompt ở [PROVENANCE.md](data/controlled/PROVENANCE.md). Vai trò `test`, không tham gia ma trận độ phủ, không đại diện cho dữ liệu thật.
 - **Mô hình:** `facebook/dinov2-small`, dùng để suy luận, không huấn luyện lại. Nhóm xem lại giấy phép trên model card trước khi dùng ngoài lab.
 - **Tách dev/pool:** không chung chuyến; khoảng cách GPS nhỏ nhất giữa hai tập là 76,4 m.
 
@@ -57,22 +81,43 @@ Ba điều rút ra:
 Python 3.13.5; numpy 2.1.3, Pillow 11.1.0, torch 2.13.0 (CPU), transformers 4.57.1, ImageHash 4.3.2. Không cần GPU.
 
 ```bash
-export PYTHONUTF8=1
 pip install -r requirements.txt
-python scripts/01_fetch_kitti.py     # tải 200 ảnh + GPS (khoảng 25-30 phút)
-python scripts/02_features.py        # pHash + DINOv2
-python scripts/03_make_sheets.py     # ảnh ghép để nhìn, không hiện điểm
-python scripts/04_labels.py          # nhãn mắt
-python scripts/05_analyze.py         # chọn ngưỡng trên dev, gộp, ma trận, xuất CSV
-python scripts/06_figures.py         # ảnh minh họa
-python scripts/validate.py           # kiểm gói nộp
+python run_all.py          # vài giây: dùng cache đã nộp, không cần tải ảnh
+python run_all.py --full   # tải 200 ảnh KITTI + GPS rồi tính lại từ đầu (khoảng 30 phút)
+python src/validate.py     # chỉ kiểm gói nộp
 ```
 
-**Bước demo (vài giây, không cần tải ảnh):** `work/index.json` và `work/features.npz` đã nộp kèm, nên chạy thẳng `05_analyze.py` rồi `validate.py`.
+| Bước | Việc |
+|---|---|
+| `01_fetch_kitti` | Tải 200 ảnh và GPS qua HTTP Range |
+| `02_features` | pHash và DINOv2 |
+| `03_make_review_sheets` | Ảnh ghép để nhìn, không hiện điểm |
+| `04_write_labels` | Nhãn mắt |
+| `05_analyze` | Chọn ngưỡng trên dev, gộp, ma trận, xuất CSV |
+| `06_figures` | Ảnh minh họa (cần ảnh gốc) |
+| `07_controlled_test` | Phép thử kiểm soát với ngưỡng đã khóa |
+| `validate` | Schema, khóa ngoại, checksum, số liệu, liên kết README |
 
-Chống sửa sau khi xem kết quả: [PROTOCOL_LOCKED.md](evidence/PROTOCOL_LOCKED.md) được ghi trước khi xem ảnh, SHA-256 `0e1ebc00…bdb43f`; `validate.py` kiểm lại hash này. Hash chứng minh tệp không đổi so với giá trị đã ghi, nó không phải dấu thời gian của bên thứ ba.
+Bộ mô phỏng tạo lại bằng `python src/build_controlled_set.py data/controlled/source/road_contact_sheet.png data/controlled`.
+
+Chống sửa sau khi xem kết quả: [PROTOCOL_LOCKED.md](evidence/details/PROTOCOL_LOCKED.md) được ghi trước khi xem ảnh, SHA-256 `0e1ebc00…bdb43f`; `validate.py` kiểm lại hash này. Hash chứng minh tệp không đổi so với giá trị đã ghi, nó không phải dấu thời gian của bên thứ ba.
 
 ## Đối chứng và kết quả
+
+### Phép thử có kiểm soát (9 ảnh, 4 cảnh, 36 cặp)
+
+Dùng đúng ngưỡng đã khóa của thí nghiệm chính; dHash ≤ 5 là ngưỡng chọn trên chính bộ này nên con số của nó lạc quan.
+
+| Bộ dò | TP | FP | FN | TN | Recall |
+|---|---:|---:|---:|---:|---|
+| SHA-256 | 1 | 0 | 5 | 30 | 1/6 |
+| dHash ≤ 5 | 6 | 0 | 0 | 30 | 6/6 |
+| pHash ≤ 8 | 6 | 0 | 0 | 30 | 6/6 |
+| DINOv2 ≥ 0,9434 | 4 | 0 | 2 | 30 | 4/6 |
+
+SHA-256 chỉ bắt bản sao y hệt. Băm cảm quan bắt đủ resize, JPEG, crop nhẹ, độ sáng, tương phản. DINOv2 bỏ sót hai cặp có ảnh thu nhỏ 50% ([controlled_errors.csv](evidence/details/controlled_errors.csv)). Bộ này chỉ có 6 cặp dương nên dùng để kiểm chức năng, không để xếp hạng.
+
+### Thí nghiệm chính (KITTI)
 
 Hai cách đếm dùng **cùng 150 ảnh, cùng 12 ô**. Đơn vị: ảnh (đối chứng) và cảnh (đề xuất).
 
@@ -127,9 +172,10 @@ So với cảnh đã xác minh trên toàn bộ 11.175 cặp pool: DINOv2 không
 | Tệp | Nội dung |
 |---|---|
 | [quota.csv](evidence/quota.csv), [observations.csv](evidence/observations.csv), [pairs.csv](evidence/pairs.csv) | Bảng theo mẫu |
-| [pair_labels.csv](evidence/pair_labels.csv) | Nhãn mắt 105 cặp, hai định nghĩa |
-| [gps_scene_check.csv](evidence/gps_scene_check.csv) | Khoảng cách GPS của mọi cặp chuyến |
-| [results.json](evidence/results.json), [near_dup_groups.json](evidence/near_dup_groups.json) | Số liệu đầy đủ, cụm |
+| [pair_labels.csv](evidence/details/pair_labels.csv) | Nhãn mắt 105 cặp, hai định nghĩa |
+| [gps_scene_check.csv](evidence/details/gps_scene_check.csv) | Khoảng cách GPS của mọi cặp chuyến |
+| [controlled_test.csv](evidence/details/controlled_test.csv) | Phép thử kiểm soát |
+| [results.json](evidence/details/results.json), [near_dup_groups.json](evidence/details/near_dup_groups.json) | Số liệu đầy đủ, cụm |
 
 Hai mã chuyến, một giao lộ:
 
@@ -177,18 +223,15 @@ Quy tắc nghiệm thu: đếm **cảnh**, không đếm ảnh; hai cảnh cách
 
 ## Demo và đóng góp
 
-**Demo 3 phút:** (1) chạy `05_analyze.py`; (2) chạy `validate.py`; (3) mở ma trận và ô `khu đi bộ × nắng`; (4) mở ảnh `0017`/`0018` và dòng đầu `gps_scene_check.csv`; (5) giải thích ca sai `pool-12`.
+**Demo 3 phút:** (1) chạy `run_all.py`; (2) xem validator PASS; (3) mở ma trận và ô `khu đi bộ × nắng`; (4) mở ảnh `0017`/`0018` và dòng đầu `gps_scene_check.csv`; (5) giải thích ca sai `pool-12`.
 
 **Giải thích ca sai `pool-12`:** cùng giao lộ, đèn và đường giống hệt nên cosine cao; nhưng ảnh trái có xe đen và xe trắng, ảnh phải có xe van trắng ở xa. Xóa một ảnh sẽ mất nhãn xe.
 
-| Thành viên | Đóng góp ở bài mô phỏng (theo BAO_CAO.md) | Phần phụ trách ở bài KITTI |
+| Thành viên | Phép thử kiểm soát (theo phân công ban đầu) | Thí nghiệm KITTI (phần phụ trách) |
 |---|---|---|
-| Nguyễn Thanh Thản (2A202603202) | Dữ liệu, nguồn gốc, quyền sử dụng và manifest | Dữ liệu và quyền: `data_manifest.csv`, giấy phép, tách dev/pool |
-| Nguyễn Đại (2A202603072) | SHA-256, dHash, gom nhóm và chạy các ngưỡng | Thuật toán gộp: SHA-256, pHash, DINOv2, ngưỡng trên dev |
-| Phan Thanh Hào (2A202603165) | Metadata, quota, observations và bảng lỗ hổng độ phủ | Độ phủ: `quota.csv`, `observations.csv`, ma trận, kế hoạch thu bù |
-| Đào Quang Tuấn (2A202603194), trưởng nhóm | Kiểm bằng mắt, validator, báo cáo và demo | Kiểm chứng: cặp gần trùng, GPS, validator, báo cáo, demo |
+| Nguyễn Thanh Thản (2A202603202) | Dữ liệu, nguồn gốc, quyền sử dụng, manifest | Dữ liệu và quyền: `data_manifest.csv`, giấy phép, tách dev/pool |
+| Nguyễn Đại (2A202603072) | SHA-256, dHash, gom nhóm, chạy các ngưỡng | Thuật toán gộp: SHA-256, pHash, DINOv2, ngưỡng trên dev |
+| Phan Thanh Hào (2A202603165) | Metadata, quota, observations, lỗ hổng độ phủ | Độ phủ: `quota.csv`, `observations.csv`, ma trận, kế hoạch thu bù |
+| Đào Quang Tuấn (2A202603194), trưởng nhóm | Kiểm bằng mắt, validator, báo cáo, demo | Kiểm chứng: cặp gần trùng, GPS, validator, báo cáo, demo |
 
 **Khai báo dùng AI:** Claude Code viết mã, tải dữ liệu, gán nhãn mắt lần đầu và soạn báo cáo. Nhóm kiểm lại quyền sử dụng (`rights_checked_by`), nhãn và số liệu trước khi nộp.
-
-
-> Bài thử nghiệm trước của nhóm trên 9 ảnh mô phỏng được giữ nguyên trong [bai_cu_mo_phong/](bai_cu_mo_phong/); số liệu hai bài độc lập.

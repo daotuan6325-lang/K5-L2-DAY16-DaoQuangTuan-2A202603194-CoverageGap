@@ -37,8 +37,8 @@ for r in man.values():
     ok(r["share_allowed"] in ("yes", "no", "review"), "share_allowed")
     ok(r["role"] in ("train", "dev", "pool", "test", "excluded"), "role")
     ok(r["rights_status"] == "allowed" or r["role"] == "excluded", f"chưa rõ quyền mà không loại: {r['sample_id']}")
-g = {k: {r["group_id"] for r in man.values() if r["role"] == k} for k in ("dev", "pool")}
-ok(not g["dev"] & g["pool"], "cảnh rò rỉ giữa dev và pool")
+g = {k: {r["group_id"] for r in man.values() if r["role"] == k} for k in ("dev", "pool", "test")}
+ok(not (g["dev"] & g["pool"] or g["test"] & (g["dev"] | g["pool"])), "cảnh rò rỉ giữa các tập")
 cells = [r["cell_id"] for r in T["quota.csv"]]
 ok(len(cells) == len(set(cells)) and all(int(r["target"]) > 0 for r in T["quota.csv"]), "quota")
 seen = set()
@@ -64,10 +64,13 @@ if not s["group_id"]:
     warn.append("submission.json: group_id còn trống, nhóm phải điền")
 if "[ĐIỀN" in (R / "README.md").read_text(encoding="utf-8"):
     warn.append("README còn mục [ĐIỀN ...] dành cho nhóm")
+import re
+for m in re.findall(r"\]\(((?!http)[^)#]+)", (R / "README.md").read_text(encoding="utf-8")):
+    ok((R / m).exists(), "README liên kết hỏng: " + m)
 LOCK = "0e1ebc003a43e482fae6c8cb78b1d8351455d4d90769ed745703273fcbbdb43f"
-ok(hashlib.sha256((E / "PROTOCOL_LOCKED.md").read_bytes()).hexdigest() == LOCK, "PROTOCOL đã bị sửa sau khi khóa")
+ok(hashlib.sha256((E / "details/PROTOCOL_LOCKED.md").read_bytes()).hexdigest() == LOCK, "PROTOCOL đã bị sửa sau khi khóa")
 # tính lại độc lập từ CSV và đối chiếu results.json
-res = json.load(open(E / "results.json", encoding="utf-8"))
+res = json.load(open(E / "details/results.json", encoding="utf-8"))
 miss = 0
 for c in cells:
     n = len({r["scene_id"] for r in T["observations.csv"] if r["cell_id"] == c and r["scene_id"] != "unknown"})
@@ -76,7 +79,11 @@ ok(miss == res["missing_total_scene_slots"], "tổng thiếu lệch results.json
 fm = sum(r["grouped"] == "true" and r["near_duplicate"] == "false" for r in T["pairs.csv"])
 ok(fm == res["near_duplicate_strict"][res["chosen_on_dev"]]["pool_grouped"]["fp"], "số gộp sai lệch")
 n_raw = 0
-for r in man.values():  # nếu có ảnh gốc thì kiểm checksum
+for r in rd(R / "data/controlled/truth.csv")[1]:  # bộ kiểm soát luôn có sẵn
+    h = "sha256:" + hashlib.sha256((R / "data/controlled/images" / r["file"]).read_bytes()).hexdigest()
+    ok(man[r["sample_id"]]["checksum"] == h and man[r["sample_id"]]["group_id"] == r["scene_id"], "bộ kiểm soát " + r["sample_id"])
+    n_raw += 1
+for r in (x for x in man.values() if x["role"] != "test"):  # nếu có ảnh gốc thì kiểm checksum
     day = r["source_item_id"].split("/")
     p = R / "data/raw/kitti" / day[0].replace("_sync", "") / day[-1]
     if p.exists():

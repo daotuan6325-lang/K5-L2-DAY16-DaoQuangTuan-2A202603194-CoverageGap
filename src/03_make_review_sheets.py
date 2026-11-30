@@ -2,10 +2,10 @@
 import json, pathlib, random, numpy as np
 from PIL import Image, ImageDraw
 R = pathlib.Path(__file__).resolve().parents[1]
-rows = json.load(open(R/"work/index.json", encoding="utf8"))
-Z = np.load(R/"work/features.npz"); D = Z["dino"] @ Z["dino"].T
+rows = json.load(open(R/"data/cache/index.json", encoding="utf8"))
+Z = np.load(R/"data/cache/features.npz"); D = Z["dino"] @ Z["dino"].T
 P = (Z["phash"][:, None] != Z["phash"][None]).sum(-1)
-O = R/"work/sheets"; O.mkdir(exist_ok=True)
+O = R/"data/review_sheets"; O.mkdir(exist_ok=True)
 def th(i, w): return Image.open(R/rows[i]["path"]).convert("RGB").resize((w, round(w*375/1242)))
 for k, d in enumerate(dict.fromkeys(r["drive"] for r in rows)):
     ix = [i for i, r in enumerate(rows) if r["drive"] == d]
@@ -41,5 +41,5 @@ for role, quota in (("dev", (9, 18, 9, 9)), ("pool", (12, 24, 12, 12))):
             S.paste(th(i, 655), (0, k*216+15)); S.paste(th(j, 655), (660, k*216+15))
             dr.text((4, k*216+1), f"{role}-{s+k+1:02d}", fill="black")
         S.save(O/f"pairs_{role}_{s//5:02d}.jpg", quality=87)
-json.dump(pairs, open(R/"work/pairs_to_review.json", "w"), indent=1)
+json.dump(pairs, open(R/"data/cache/pairs_to_review.json", "w"), indent=1)
 print({k: len(v) for k, v in pairs.items()})

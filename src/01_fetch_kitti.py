@@ -38,5 +38,5 @@ for d, (role, env) in DRIVES.items():
             speed=(float(ox[6])**2+float(ox[7])**2)**.5, path=str(f.relative_to(ROOT)).replace("\\","/"),
             source_item_id=f"{d}_sync/image_02/data/{idx:010d}.png", sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
     print(d, len(frames), "start", start, "step", step, flush=True)
-(ROOT/"work/index.json").write_text(json.dumps(rows, indent=1), encoding="utf8")
+(ROOT/"data/cache/index.json").write_text(json.dumps(rows, indent=1), encoding="utf8")
 print("DONE", len(rows))

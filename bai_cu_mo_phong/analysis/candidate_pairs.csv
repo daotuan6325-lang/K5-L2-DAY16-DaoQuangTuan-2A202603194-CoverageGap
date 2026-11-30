@@ -1,7 +1,0 @@
-left_id,right_id,exact_duplicate,dhash_distance,grouped,near_duplicate,reference
-img-000001,img-000002,true,0,true,,
-img-000001,img-000003,false,1,true,,
-img-000002,img-000003,false,1,true,,
-img-000004,img-000005,false,4,true,,
-img-000006,img-000007,false,4,true,,
-img-000008,img-000009,false,0,true,,

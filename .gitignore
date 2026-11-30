@@ -1,5 +1,5 @@
-data/
-work/sheets/
+data/raw/
+data/review_sheets/
 __pycache__/
 .venv/
 *.py[cod]

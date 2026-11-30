@@ -1,0 +1,10 @@
+sample_id,file,scene_id,transformation
+ctrl-01,day_clear_scene-001_a.png,ctrl-scene-001,crop top-left panel
+ctrl-02,day_clear_scene-001_exact.png,ctrl-scene-001,exact copy of ctrl-01
+ctrl-03,day_clear_scene-001_resized.jpg,ctrl-scene-001,resize 50 percent and JPEG quality 88
+ctrl-04,day_rain_scene-002_a.png,ctrl-scene-002,crop top-right panel
+ctrl-05,day_rain_scene-002_darker.jpg,ctrl-scene-002,brightness 0.94 and JPEG quality 90
+ctrl-06,night_clear_scene-003_a.png,ctrl-scene-003,crop bottom-left panel
+ctrl-07,night_clear_scene-003_crop.jpg,ctrl-scene-003,crop 2.5 percent resize and JPEG quality 90
+ctrl-08,night_rain_scene-004_a.png,ctrl-scene-004,crop bottom-right panel
+ctrl-09,night_rain_scene-004_contrast.jpg,ctrl-scene-004,contrast 1.05 and JPEG quality 90

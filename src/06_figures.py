@@ -6,9 +6,9 @@ import pathlib
 from PIL import Image, ImageDraw, ImageFont
 
 R = pathlib.Path(__file__).resolve().parents[1]
-rows = {r["sample_id"]: r for r in json.load(open(R / "work/index.json", encoding="utf8"))}
-lab = {r["pid"]: r for r in csv.DictReader(open(R / "evidence/pair_labels.csv", encoding="utf-8"))}
-grp = json.load(open(R / "evidence/near_dup_groups.json"))
+rows = {r["sample_id"]: r for r in json.load(open(R / "data/cache/index.json", encoding="utf8"))}
+lab = {r["pid"]: r for r in csv.DictReader(open(R / "evidence/details/pair_labels.csv", encoding="utf-8"))}
+grp = json.load(open(R / "evidence/details/near_dup_groups.json"))
 try:
     F = ImageFont.truetype("arial.ttf", 15)
 except OSError:

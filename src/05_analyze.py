@@ -9,14 +9,14 @@ import numpy as np
 
 R = pathlib.Path(__file__).resolve().parents[1]
 E = R / "evidence"
-rows = json.load(open(R / "work/index.json", encoding="utf8"))
+rows = json.load(open(R / "data/cache/index.json", encoding="utf8"))
 ID = {r["sample_id"]: i for i, r in enumerate(rows)}
-Z = np.load(R / "work/features.npz")
+Z = np.load(R / "data/cache/features.npz")
 assert list(Z["ids"]) == [r["sample_id"] for r in rows]
 COS = Z["dino"] @ Z["dino"].T
 HAM = (Z["phash"][:, None] != Z["phash"][None]).sum(-1)
 SIM = {"phash": -HAM.astype(float), "dinov2": COS.astype(float)}
-lab = list(csv.DictReader(open(E / "pair_labels.csv", encoding="utf-8")))
+lab = list(csv.DictReader(open(E / "details/pair_labels.csv", encoding="utf-8")))
 pool = [i for i, r in enumerate(rows) if r["role"] == "pool"]
 
 
@@ -157,8 +157,8 @@ w(E / "quota.csv", "cell_id,target", [[c, 2] for c in cells])
 w(E / "observations.csv", "sample_id,cell_id,scene_id", [[rows[i]["sample_id"], cell(rows[i]), truth[i]] for i in pool])
 w(E / "pairs.csv", "left_id,right_id,grouped,near_duplicate,reference",
   [[r["left_id"], r["right_id"], str(comp[ID[r["left_id"]]] == comp[ID[r["right_id"]]]).lower(),
-    r["near_duplicate_strict"], "evidence/pair_labels.csv#" + r["pid"]] for r in lab if r["role"] == "pool"])
-w(E / "gps_scene_check.csv", "drive_a,drive_b,min_distance_m,merged",
+    r["near_duplicate_strict"], "evidence/details/pair_labels.csv#" + r["pid"]] for r in lab if r["role"] == "pool"])
+w(E / "details/gps_scene_check.csv", "drive_a,drive_b,min_distance_m,merged",
   [[g["a"], g["b"], g["min_m"], str(g["min_m"] < 50).lower()] for g in sorted(geo, key=lambda g: g["min_m"])])
 w(R / "data_manifest.csv",
   "sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,"
@@ -166,8 +166,9 @@ w(R / "data_manifest.csv",
   [[r["sample_id"], "KITTI Raw (synced+rectified) image_02", "https://registry.opendata.aws/kitti/",
     "s3://avg-kitti/raw_data (sync)", r["source_item_id"], "2026-11-30", "CC BY-NC-SA 3.0", "allowed",
     "lab hoc tap phi thuong mai", "2026-11-30", "Claude Code (AI) - nhom can xac nhan", "yes",
-    "none", "sha256:" + r["sha256"], r["role"], scene[r["drive"]]] for r in rows])
-json.dump(res, open(E / "results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    "none", "sha256:" + r["sha256"], r["role"], scene[r["drive"]]] for r in rows]
+  + [list(r.values()) for r in csv.DictReader(open(R / "data/controlled/manifest_rows.csv", encoding="utf-8"))])
+json.dump(res, open(E / "details/results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({rows[i]["sample_id"]: rows[comp[i]]["sample_id"] for i in pool},
-          open(E / "near_dup_groups.json", "w"), indent=0)
+          open(E / "details/near_dup_groups.json", "w"), indent=0)
 print(json.dumps(res, indent=1))

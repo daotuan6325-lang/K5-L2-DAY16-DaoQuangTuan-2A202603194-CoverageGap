@@ -1,0 +1,8 @@
+method,type,left_id,right_id,right_transformation
+sha256,fn,ctrl-01,ctrl-03,resize 50 percent and JPEG quality 88
+sha256,fn,ctrl-02,ctrl-03,resize 50 percent and JPEG quality 88
+sha256,fn,ctrl-04,ctrl-05,brightness 0.94 and JPEG quality 90
+sha256,fn,ctrl-06,ctrl-07,crop 2.5 percent resize and JPEG quality 90
+sha256,fn,ctrl-08,ctrl-09,contrast 1.05 and JPEG quality 90
+dinov2>=0.9434,fn,ctrl-01,ctrl-03,resize 50 percent and JPEG quality 88
+dinov2>=0.9434,fn,ctrl-02,ctrl-03,resize 50 percent and JPEG quality 88
