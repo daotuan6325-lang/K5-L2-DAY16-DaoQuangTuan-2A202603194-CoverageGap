@@ -1,0 +1,10 @@
+sample_id,estimated_scene_id,group_size
+img-000001,scene-000001,3
+img-000002,scene-000001,3
+img-000003,scene-000001,3
+img-000004,scene-000002,2
+img-000005,scene-000002,2
+img-000006,scene-000003,2
+img-000007,scene-000003,2
+img-000008,scene-000004,2
+img-000009,scene-000004,2

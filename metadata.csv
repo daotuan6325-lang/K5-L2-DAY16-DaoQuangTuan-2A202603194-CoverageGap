@@ -1,0 +1,10 @@
+relative_path,cell_id,scene_id
+day_clear_scene-001_a.png,ngay_nang,scene-001
+day_clear_scene-001_exact.png,ngay_nang,scene-001
+day_clear_scene-001_resized.jpg,ngay_nang,scene-001
+day_rain_scene-002_a.png,ngay_mua,scene-002
+day_rain_scene-002_darker.jpg,ngay_mua,scene-002
+night_clear_scene-003_a.png,dem_quang,scene-003
+night_clear_scene-003_crop.jpg,dem_quang,scene-003
+night_rain_scene-004_a.png,dem_mua,scene-004
+night_rain_scene-004_contrast.jpg,dem_mua,scene-004

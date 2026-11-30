@@ -1,0 +1,7 @@
+cell_id,target_scenes,observed_scenes,missing_scenes,coverage_rate
+dem_mua,2,1,1,0.5000
+dem_quang,2,1,1,0.5000
+dem_suong,1,0,1,0.0000
+ngay_mua,2,1,1,0.5000
+ngay_nang,2,1,1,0.5000
+ngay_suong,1,0,1,0.0000
