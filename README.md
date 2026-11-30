@@ -1,222 +1,194 @@
-# Day 16 · Đề D · Tìm lỗ hổng độ phủ do ảnh gần trùng
+# Day 16 · Đề D · Tìm lỗ hổng độ phủ bị che bởi ảnh gần trùng
 
-> Bản báo cáo cuối để nộp: [`BAO_CAO.md`](BAO_CAO.md). Checklist đóng gói:
-> [`CHECKLIST_NOP_BAI.md`](CHECKLIST_NOP_BAI.md).
+## Kết quả trong 1 phút
 
-Repository bài nộp:
-https://github.com/daotuan6325-lang/K5-L2-DAY16-DaoQuangTuan-2A202603194-CoverageGap
+| Câu hỏi | Trước khi gộp (đếm ảnh) | Sau khi gộp (đếm cảnh đã xác minh) |
+|---|---|---|
+| Quy mô kho | 150 ảnh, 15 mã chuyến | **14 cảnh** (hai mã chuyến là cùng một giao lộ) |
+| Ô đạt chỉ tiêu (trên 12 ô) | 4/12 (mốc ≥ 10 ảnh) | **3/12** (mốc ≥ 2 cảnh) |
+| `khu_di_bo × nang` | 10 ảnh, "đủ" | **1 cảnh, thiếu 1** (xe đứng yên, 10 khung gần như một điểm nhìn) |
+| Tổng thiếu | Không thấy được | **17 lượt cảnh trong ô** |
+| Trùng tuyệt đối (SHA-256, cả 200 ảnh) | 0 | 0: kiểm hàm băm tệp **không** phát hiện được vấn đề này |
 
-So sánh số ảnh trước khi gộp với số cảnh khác nhau sau khi gộp. Tìm các điều kiện còn thiếu và đề xuất thu bù. Đây là bài làm theo nhóm.
+Ba điều rút ra:
 
-## Nộp bài theo 4 bước
+1. Mã chuyến khác nhau chưa chắc là cảnh khác nhau: `0017` và `0018` cách **0,1 m**, 31 giây, cùng hướng nhìn.
+2. Trong 150 ảnh, **60 ảnh (40%)** đến từ 6 chuyến xe gần như đứng yên (dịch chuyển dưới 1 m), chỉ là 5 cảnh.
+3. Cụm đặc trưng **không** thay được số cảnh: DINOv2 cho 64 cụm, pHash cho 85 cụm, trong khi cảnh đã xác minh là 14. Vì vậy nhóm không dùng số cụm để kết luận độ phủ.
 
-1. Sao chép cả thư mục mẫu của đề D. Giữ nguyên tên tệp và tiêu đề cột CSV.
-2. Mở `submission.json`. Điền mã nhóm vào `group_id` và cấu hình thử nghiệm vào mục `protocol`. Giữ nguyên `schema` và `track`. Đổi `status` thành `completed` nếu đã hoàn thành, hoặc `partial` nếu nộp phần đã làm. Với bài chạy lỗi, ghi bước lỗi, log và hướng sửa trong báo cáo.
-3. Điền `data_manifest.csv` và các bảng trong `evidence/` rồi lưu CSV dạng UTF-8. Hoàn thành phần **Khung báo cáo nộp bài** bên dưới.
-4. Chuẩn bị một link repo hoặc notebook mà người chấm có quyền xem. Đặt README, JSON và CSV cùng bài nộp. Nếu dùng notebook, đính kèm hoặc liên kết tới các tệp minh chứng từ notebook. Xem thông báo của Lab Coach về kênh nộp, thời hạn và ai cần gửi link.
+## Vấn đề và nghiên cứu
 
-## Cách làm và ghi kết quả
+**Câu hỏi:** sau khi gộp ảnh gần trùng và đếm theo cảnh, điều kiện nào thực sự còn thiếu?
 
-- Khai báo các trục trong `protocol.coverage_axes`, ví dụ thời điểm × thời tiết. Trong `evidence/quota.csv`, mỗi dòng ghi một ô cần đo (`cell_id`) và số cảnh mục tiêu (`target`, số nguyên dương). Giữ cả ô có chỉ tiêu nhưng chưa có ảnh.
-- Trong `evidence/observations.csv`, điền một dòng cho mỗi cặp mẫu và ô. Ghi `cell_id=unknown` nếu chưa biết điều kiện, hoặc `scene_id=unknown` nếu chưa biết cảnh. Đặt chỉ tiêu cho các ô đã định nghĩa.
-- Dùng `scene_basis=verified` khi đã xác minh cảnh. Khi cả `scene_id` và `group_id` của manifest cùng chỉ một cảnh, dùng cùng mã. Dùng `scene_basis=estimate` nếu chỉ có cụm ảnh ước lượng và nêu giới hạn.
-- Trong `evidence/pairs.csv`, `grouped` cho biết thuật toán đã gộp cặp hay chưa. `near_duplicate` cho biết kết quả kiểm bằng mắt. Một ca gộp sai có `grouped=true` và `near_duplicate=false`. Nếu chưa gặp ca này, ghi số cặp đã kiểm và giới hạn.
-- Báo số ảnh trước gộp, số cảnh sau gộp, số cảnh thiếu từng ô và kế hoạch thu bù. Nếu một cảnh thuộc nhiều ô, tổng thiếu tính theo lượt cảnh trong ô.
+**Giả thuyết (H1):** đếm ảnh làm ít nhất một ô trông đủ trong khi số cảnh độc lập chưa đạt. **Kết quả:** đúng ở 1 ô (`khu_di_bo × nang`). Ba ô khác có ảnh vẫn đạt theo cả hai cách. Tám ô còn lại trống theo cả hai cách.
 
-## Các cột dễ nhầm
+**Tài liệu đã đọc** (trang tóm tắt, ngày 2026-11-30):
 
-| Trường | Cách điền |
-| --- | --- |
-| `group_id` | Trong `submission.json` là mã **nhóm học viên**. Trong `data_manifest.csv` là mã **cảnh, chuyến, phiên thu hoặc người tham gia** dùng để gom mẫu liên quan. Dùng `unknown` khi chưa xác định. |
-| `sample_id`, `source_item_id` | `sample_id` là mã nhóm đặt để nối manifest với các bảng minh chứng. `source_item_id` là mã mẫu tại nguồn. |
-| `role` | `train` = huấn luyện, `dev` = phát triển, `pool` = kho ứng viên hoặc nguồn đang phân tích, `test` = kiểm tra độc lập, `excluded` = loại khỏi thử nghiệm. Tách các nhóm mẫu liên quan khi chúng thuộc những tập cần độc lập. |
-| Quyền sử dụng | Ghi nguồn, URL, giấy phép hoặc điều khoản dùng, mục đích dùng, ngày và người kiểm quyền. `rights_status` dùng `allowed`, `review` hoặc `blocked`. `share_allowed` dùng `yes`, `no` hoặc `review`. Đưa mẫu chưa rõ quyền dùng vào `excluded`. Chỉ chia sẻ tư liệu gốc khi có quyền chia sẻ. |
-| `seed`, `reference` | `seed` là số nguyên để có thể lặp lại lựa chọn ngẫu nhiên. Dùng `null` cho cách chạy tất định. `reference` ghi vị trí bằng chứng đã kiểm trong báo cáo hoặc tệp được phép chia sẻ. Các cờ trong CSV dùng `true` hoặc `false`. |
+| Nguồn | Điều dùng trong bài |
+|---|---|
+| Barz & Denzler, *Do We Train on Test Data? Purging CIFAR of Near-Duplicates*, J. Imaging 2020 ([arXiv:1902.00423](https://arxiv.org/abs/1902.00423)) | 3,3% và 10% ảnh test CIFAR-10/100 có bản gần trùng trong train; phải kiểm bằng mắt, không chỉ so tệp |
+| Abbas et al., *SemDeDup* ([arXiv:2303.09540](https://arxiv.org/abs/2303.09540)) | Trùng ngữ nghĩa: giống nhau nhưng không giống hệt, tìm bằng embedding |
+| Oquab et al., *DINOv2* ([arXiv:2304.07193](https://arxiv.org/abs/2304.07193)) | Đặc trưng tự giám sát dùng làm embedding |
+| Krawetz, *Looks Like It* (2011) ([bài viết](https://www.hackerfactor.com/blog/index.php?/archives/432-Looks-Like-It.html)) | Cách tính pHash 64 bit bằng DCT |
 
-## Ví dụ điền mẫu
+**Vì sao chọn cách này:** SHA-256 chỉ bắt bản sao y hệt. pHash và DINOv2 tìm ứng viên gần trùng. Nhưng câu hỏi là "bao nhiêu cảnh độc lập", nên quyết định cuối dựa trên bằng chứng bên ngoài ảnh: mã chuyến chính thức, GPS và thời gian.
 
-Các ID, số liệu và nguồn dưới đây là dữ liệu giả lập. Khi nộp, thay bằng dữ liệu của nhóm.
+## Dữ liệu và quyền sử dụng
 
-`submission.json`
+| | Pool | Dev |
+|---|---|---|
+| Chuyến / ảnh | 15 / 150 | 5 / 50 |
+| Cách lấy | 10 khung liên tiếp, nhịp 0,5 s, điểm đầu ngẫu nhiên seed 16 | Như pool (chuyến `0928-0045` ngắn nên nhịp 0,4 s) |
+| Vai trò | Đếm độ phủ và kiểm chứng | Chỉ để chọn ngưỡng |
 
-```json
-{
-  "schema": "day16-codex-v1",
-  "group_id": "NHOM-DEMO",
-  "track": "D",
-  "status": "completed",
-  "protocol": {
-    "pool": "kho-demo-v1",
-    "evaluation_unit": "scene",
-    "baseline": {
-      "name": "Đếm ảnh trước khi gộp",
-      "seed": null
-    },
-    "proposed": {
-      "name": "Đếm cảnh sau khi gộp",
-      "seed": null
-    },
-    "split_rule": "So sánh hai cách đếm trên cùng tập ảnh và cùng các ô.",
-    "verification_rule": "Đối chiếu mã cảnh và xem lại cặp ảnh gần trùng.",
-    "scene_basis": "verified",
-    "coverage_axes": [
-      "thoi_diem",
-      "thoi_tiet"
-    ],
-    "grouping_rule": "Dùng mã cảnh đã xác minh để gộp."
-  }
-}
-```
+- **Nguồn:** KITTI Raw synced, camera màu trái, lấy từ [AWS Open Data](https://registry.opendata.aws/kitti/). Trang này ghi không cần tài khoản AWS.
+- **Giấy phép:** CC BY-NC-SA 3.0; trang KITTI ghi chỉ dùng cho mục đích học thuật. Mục đích ở đây là lab học tập, phi thương mại.
+- **Ghi nguồn:** Geiger, Lenz, Stiller, Urtasun, *Vision meets Robotics: The KITTI Dataset*, IJRR 2013.
+- **Riêng tư:** ảnh gốc có người và biển số. Bài nộp không kèm ảnh gốc (`data/`, `work/sheets/` nằm trong `.gitignore`). Ảnh minh họa thu nhỏ còn 420 px và ghi nguồn. `share_allowed=yes` nghĩa là được chia sẻ theo đúng giấy phép, gồm ghi nguồn, phi thương mại và chia sẻ tương tự.
+- **Mô hình:** `facebook/dinov2-small`, dùng để suy luận, không huấn luyện lại. Nhóm xem lại giấy phép trên model card trước khi dùng ngoài lab.
+- **Tách dev/pool:** không chung chuyến; khoảng cách GPS nhỏ nhất giữa hai tập là 76,4 m.
 
-`data_manifest.csv` minh họa một dòng. Thêm một dòng cho mỗi mẫu dùng trong các bảng minh chứng.
+**Nguồn đã cân nhắc và loại:** nuScenes (cần tài khoản và đồng ý điều khoản, nhóm chưa làm nên không dùng); video YouTube của buổi trước và Data-VF (chưa rõ quyền). Phần nuScenes tải dở đã bị dừng và xóa, không có trong thử nghiệm.
 
-```csv
-sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id
-img-01,DuLieuDemo,https://example.org/day16-demo,v1,goc-01,2026-11-29,Giay-phep-demo,allowed,lab,2026-11-29,Nguoi-kiem-demo,no,none,,pool,scene-01
-```
+**Giới hạn:** 15 chuyến do người làm chọn, không phải mẫu ngẫu nhiên của toàn bộ KITTI. Kết luận độ phủ chỉ áp dụng cho kho 150 ảnh này. Các chuyến đều ở ban ngày.
 
-`evidence/quota.csv`
+## Cài đặt và chạy lại
 
-```csv
-cell_id,target
-dem_mua,2
-dem_suong,1
-```
-
-`evidence/observations.csv`
-
-```csv
-sample_id,cell_id,scene_id
-img-01,dem_mua,scene-01
-img-02,dem_mua,scene-01
-img-03,unknown,unknown
-```
-
-`evidence/pairs.csv`
-
-```csv
-left_id,right_id,grouped,near_duplicate,reference
-img-01,img-02,true,true,README.md
-```
-
-Ô `dem_mua` có 2 ảnh thuộc 1 cảnh, còn thiếu 1 cảnh. Ô `dem_suong` có 0 ảnh, còn thiếu 1 cảnh. `unknown` được báo riêng.
-
-## Khung báo cáo nộp bài
-
-Điền nội dung thật dưới từng mục sau.
-
-### Vấn đề và nghiên cứu
-
-Prototype kiểm tra giả thuyết: số lượng tệp ảnh có thể phóng đại độ phủ vì nhiều
-tệp chỉ là biến thể của cùng một scene. Phạm vi gồm 9 ảnh mô phỏng thuộc hai
-trục `thoi_diem × thoi_tiet`. SHA-256 được dùng để phát hiện bản sao chính xác;
-dHash 64 bit và khoảng cách Hamming được dùng để tạo ứng viên gần trùng.
-
-Tài liệu kỹ thuật đã đối chiếu:
-
-- NIST FIPS 180-4, Secure Hash Standard:
-  https://csrc.nist.gov/pubs/fips/180-4/upd1/final
-- Pillow Image API, gồm phép resize và bộ lọc LANCZOS:
-  https://pillow.readthedocs.io/en/stable/reference/Image.html
-
-dHash được chọn cho prototype vì nhẹ, dễ giải thích và đủ để phát hiện các biến
-thể resize, nén, sáng tối nhẹ. Nó không được xem là nhãn cuối; mọi cặp đưa vào
-minh chứng đều phải kiểm lại bằng mắt/provenance.
-
-### Dữ liệu và quyền sử dụng
-
-Bộ demo gồm 9 ảnh được tạo từ một contact sheet ImageGen có 4 cảnh giao thông.
-Các biến thể gồm sao chép chính xác, resize/nén JPEG, đổi sáng, crop và đổi tương
-phản. Tất cả ảnh có vai trò `pool`; mã scene đã biết từ quá trình sinh dữ liệu.
-Nguồn, biến đổi, checksum SHA-256 và quyền sử dụng được ghi theo từng mẫu trong
-`data_manifest.csv`; prompt và giới hạn nằm tại `dataset/PROVENANCE.md`.
-
-Đây là dữ liệu mô phỏng để kiểm thử luồng xử lý, không đại diện cho phân bố thật
-của KITTI hoặc BDD100K. Kết quả không được suy rộng thành đánh giá hai tập chuẩn.
-
-### Cài đặt và chạy lại
-
-Môi trường đã kiểm thử: Python 3.15.2 và Pillow 12.3.0. Chạy lại từ thư mục
-`Nhom_Dao_Quang_Tuan`:
+Python 3.13.5; numpy 2.1.3, Pillow 11.1.0, torch 2.13.0 (CPU), transformers 4.57.1, ImageHash 4.3.2. Không cần GPU.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python src/build_demo_dataset.py dataset/source/road_contact_sheet.png dataset
-.venv/bin/python src/analyze_coverage.py dataset/images \
-  --metadata metadata.csv --quota evidence/quota.csv \
-  --dhash-threshold 5 --output analysis
-.venv/bin/python src/evaluate_thresholds.py analysis/images.csv metadata.csv \
-  --thresholds 3 5 8 --output analysis/threshold_metrics.csv
-python3 src/validate_submission.py
+export PYTHONUTF8=1
+pip install -r requirements.txt
+python scripts/01_fetch_kitti.py     # tải 200 ảnh + GPS (khoảng 25-30 phút)
+python scripts/02_features.py        # pHash + DINOv2
+python scripts/03_make_sheets.py     # ảnh ghép để nhìn, không hiện điểm
+python scripts/04_labels.py          # nhãn mắt
+python scripts/05_analyze.py         # chọn ngưỡng trên dev, gộp, ma trận, xuất CSV
+python scripts/06_figures.py         # ảnh minh họa
+python scripts/validate.py           # kiểm gói nộp
 ```
 
-Seed là `null` vì toàn bộ bước chọn/crop/biến đổi là tất định.
+**Bước demo (vài giây, không cần tải ảnh):** `work/index.json` và `work/features.npz` đã nộp kèm, nên chạy thẳng `05_analyze.py` rồi `validate.py`.
 
-### Đối chứng và kết quả
+Chống sửa sau khi xem kết quả: [PROTOCOL_LOCKED.md](evidence/PROTOCOL_LOCKED.md) được ghi trước khi xem ảnh, SHA-256 `0e1ebc00…bdb43f`; `validate.py` kiểm lại hash này. Hash chứng minh tệp không đổi so với giá trị đã ghi, nó không phải dấu thời gian của bên thứ ba.
 
-Đối chứng đếm 9 tệp ảnh. Phương pháp đề xuất gộp trên cùng dữ liệu, cùng metadata
-và ngưỡng Hamming 5, thu được 4 scene.
+## Đối chứng và kết quả
 
-| Chỉ số | Kết quả |
-| --- | ---: |
-| Ảnh đọc thành công | 9/9 |
-| Ảnh trùng chính xác | 1/9 (11,11%) |
-| Cặp ứng viên gần trùng | 6 |
-| Cặp đúng sau kiểm | 6/6 (100%) |
-| Scene sau gộp | 4 |
-| Ảnh dư thừa ước lượng | 5/9 (55,56%) |
+Hai cách đếm dùng **cùng 150 ảnh, cùng 12 ô**. Đơn vị: ảnh (đối chứng) và cảnh (đề xuất).
 
-Đánh giá trên toàn bộ 36 cặp cho thấy ngưỡng 3 bỏ sót hai cặp gần trùng, còn
-ngưỡng 5 là giá trị nhỏ nhất đạt recall 100% trong demo:
+### Ma trận trước và sau khi gộp
 
-| Ngưỡng dHash | TP | FP | FN | Precision | Recall | F1 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | 4 | 0 | 2 | 1,0000 | 0,6667 | 0,8000 |
-| 5 | 6 | 0 | 0 | 1,0000 | 1,0000 | 1,0000 |
-| 8 | 6 | 0 | 0 | 1,0000 | 1,0000 | 1,0000 |
+Mỗi ô ghi: **ảnh → cảnh** (chỉ tiêu 2 cảnh).
 
-| Ô độ phủ | Target scene | Scene hiện có | Còn thiếu |
-| --- | ---: | ---: | ---: |
-| ngay_nang | 2 | 1 | 1 |
-| ngay_mua | 2 | 1 | 1 |
-| ngay_suong | 1 | 0 | 1 |
-| dem_quang | 2 | 1 | 1 |
-| dem_mua | 2 | 1 | 1 |
-| dem_suong | 1 | 0 | 1 |
+| Bối cảnh | nắng | dịu (u ám) | đêm |
+|---|---|---|---|
+| đô thị | 70 → 6 ✅ | 0 → 0, thiếu 2 | 0 → 0, thiếu 2 |
+| dân cư | 14 → 2 ✅ | 0 → 0, thiếu 2 | 0 → 0, thiếu 2 |
+| đường trường | 30 → 3 ✅ | 0 → 0, thiếu 2 | 0 → 0, thiếu 2 |
+| khu đi bộ | **10 → 1 ⚠️ thiếu 1** | 0 → 0, thiếu 2 | 0 → 0, thiếu 2 |
 
-Tổng chỉ tiêu là 10 lượt scene trong ô; hiện có 4, còn thiếu 6. Bằng chứng nằm
-trong `analysis/summary.json`, `evidence/observations.csv`, `evidence/quota.csv`
-và `evidence/pairs.csv`.
+`unknown`: 26 ảnh, 3 cảnh, báo riêng và không tính vào ô nào (chuyến `0019`, `0928-0034` và phần cuối `0035` không đủ căn cứ gán bối cảnh).
 
-### Phân tích lỗi và bước tiếp theo
+Cột "Cụm" dưới đây chỉ là **ước lượng** bằng DINOv2, không phải số cảnh:
 
-Chưa quan sát ca gộp sai trong 6 cặp của demo vì các biến thể được tạo có chủ
-đích. Đây cũng là giới hạn lớn: tập quá nhỏ và provenance đã biết trước nên
-precision 100% không phản ánh dữ liệu thực. dHash có thể gộp sai hai con đường
-cùng bố cục hoặc bỏ sót crop mạnh. Bước tiếp theo là thêm cặp âm khó, chạy các
-ngưỡng 3/5/8 và báo precision/recall trên nhãn mù do ít nhất hai người chấm.
+| Ô có ảnh | Ảnh | Cụm (ước lượng) | Mã chuyến | Cảnh đã xác minh |
+|---|---:|---:|---:|---:|
+| đô thị × nắng | 70 | 24 | 7 | 6 |
+| dân cư × nắng | 14 | 14 | 2 | 2 |
+| đường trường × nắng | 30 | 9 | 3 | 3 |
+| khu đi bộ × nắng | 10 | 1 | 1 | 1 |
 
-Kế hoạch thu bù ưu tiên `ngay_suong` và `dem_suong` vì đang có 0 scene, sau đó
-thêm một scene độc lập cho mỗi ô còn lại. Các ảnh cùng scene phải nằm trong cùng
-một split để tránh rò rỉ train/test.
+Cụm sai theo **cả hai chiều**: `dân cư` có 14 cụm nhưng chỉ 2 cảnh (tách quá mức khi xe chạy), còn chuyến `0015` đi 74,7 m lại bị dồn thành 1 cụm.
 
-### Demo và đóng góp
+### Độ nhạy theo mốc chỉ tiêu
 
-| Thành viên | MSSV | Vai trò và đóng góp |
-| --- | --- | --- |
-| Nguyễn Thanh Thản | 2A202603202 | Dữ liệu, provenance, quyền sử dụng và manifest |
-| Nguyễn Đại | 2A202603072 | SHA-256, dHash, gom nhóm và chạy các ngưỡng |
-| Phan Thanh Hào | 2A202603165 | Metadata, quota, observations và bảng lỗ hổng độ phủ |
-| Đào Quang Tuấn | 2A202603194 | Trưởng nhóm; kiểm bằng mắt, validator, báo cáo và demo |
+| Mốc | Số ô đạt (trên 12) |
+|---|---:|
+| ≥ 10 ảnh / ≥ 20 ảnh | 4 / 2 |
+| ≥ 1 / ≥ 2 / ≥ 3 cảnh | 4 / 3 / 2 |
 
-Demo chạy từ ảnh nguồn đến `analysis/summary.json`, sau đó validator kiểm header,
-liên kết ID, kiểu boolean và quota. Với dữ liệu thật, cả nhóm sẽ giải thích một
-ca false positive hoặc false negative; demo hiện chưa có ca sai quan sát được.
+Chênh lệch giữa hai cách phụ thuộc mốc: với ≥ 20 ảnh, cách đếm ảnh còn nghiêm hơn mốc 2 cảnh vì nó loại cả ô `dân cư` (14 ảnh, 2 cảnh). Kết luận không phụ thuộc mốc là 8 ô `dịu` và `đêm` trống hoàn toàn. Nếu nâng ngưỡng GPS từ 50 m lên 110 m, `0001` và `0002` (100,7 m) nhập làm một; đô thị còn 5 cảnh, tổng thiếu vẫn là 17.
 
-## Prototype đi kèm
+### Thuật toán gộp gần trùng
 
-Pipeline khởi đầu nằm tại `src/analyze_coverage.py`; kế hoạch triển khai, cách
-chạy và phân công chi tiết nằm trong `WORKPLAN.md`. Kết quả trong thư mục
-`analysis/` chỉ là ứng viên do thuật toán tạo ra. Nhóm phải kiểm bằng mắt trước
-khi chuyển sang các tệp bắt buộc trong `evidence/`.
+Ngưỡng chọn trên 45 cặp dev, đo một lần trên 60 cặp pool. Cặp lấy mẫu phân tầng, ưu tiên cặp giống nhau, nên đây không phải tỷ lệ của toàn kho.
+
+| Thuật toán | Ngưỡng | F1 dev | Pool: gộp đúng / gộp sai / bỏ sót | Precision pool | Recall pool |
+|---|---|---:|---|---:|---:|
+| **DINOv2 (chọn trên dev)** | cosine ≥ 0,9434 | 0,773 | 7 / **33** / 3 | 7/40 = 17,5% | 7/10 = 70% |
+| pHash | Hamming ≤ 8 | 0,727 | 9 / 30 / 1 | 9/39 = 23,1% | 9/10 = 90% |
+
+Trên pool, pHash tốt hơn, nhưng nhóm **không đổi lựa chọn sau khi thấy pool**.
+
+So với cảnh đã xác minh trên toàn bộ 11.175 cặp pool: DINOv2 không gộp cặp nào khác cảnh (precision 444/444) nhưng chỉ bắt 444/775 cặp cùng cảnh (57,3%). pHash ở ngưỡng trên là 349/349 và 349/775 (45,0%). Nghĩa là cụm ảnh **không đủ để thay** mã cảnh.
+
+### Bằng chứng
+
+| Tệp | Nội dung |
+|---|---|
+| [quota.csv](evidence/quota.csv), [observations.csv](evidence/observations.csv), [pairs.csv](evidence/pairs.csv) | Bảng theo mẫu |
+| [pair_labels.csv](evidence/pair_labels.csv) | Nhãn mắt 105 cặp, hai định nghĩa |
+| [gps_scene_check.csv](evidence/gps_scene_check.csv) | Khoảng cách GPS của mọi cặp chuyến |
+| [results.json](evidence/results.json), [near_dup_groups.json](evidence/near_dup_groups.json) | Số liệu đầy đủ, cụm |
+
+Hai mã chuyến, một giao lộ:
+
+![Hai chuyến cùng giao lộ](evidence/figures/hai_chuyen_cung_giao_lo.jpg)
+
+Cặp gộp đúng:
+
+![Gộp đúng](evidence/figures/cap_gop_dung.jpg)
+
+## Phân tích lỗi và bước tiếp theo
+
+**33 cặp gộp sai** chia hai loại:
+
+| Loại | Số cặp | Ví dụ | Nguyên nhân |
+|---|---:|---|---|
+| Cùng điểm nhìn, vật thể động đã đổi | 28 | `pool-12` | Đặc trưng toàn ảnh bị nền chi phối |
+| Xe đã chạy, tiền cảnh khác | 5 | `pool-08`, `pool-26`, `pool-35`, `pool-38`, `pool-39` | Đường/cây giống nhau và nối chuỗi: A~B, B~C nên A bị gộp với C |
+
+![Gộp sai](evidence/figures/cap_gop_sai.jpg)
+
+**3 cặp bỏ sót:** `pool-28`, `pool-34`, `pool-49`.
+
+![Bỏ sót](evidence/figures/cap_bo_sot.jpg)
+
+**Định nghĩa quyết định kết quả.** Nếu chỉ yêu cầu cùng điểm nhìn (nhãn `loose`), cùng các cụm DINOv2 đó có precision 35/40 = 87,5% và recall 35/39 = 89,7%. Kết quả chính vẫn là `strict` vì đó là định nghĩa đã khóa. Hệ quả thực tế: **không tự động xóa ảnh theo cụm**, vì có thể mất khung chứa xe hoặc người mới; chỉ dùng cụm để đếm và ưu tiên kiểm.
+
+**Giới hạn khác**
+
+- Nhãn mắt (cặp và ô) do **một người đánh giá là trợ lý AI** thực hiện; chưa có người thứ hai và chưa đo độ đồng thuận. Ranh giới `strict` có tính chủ quan.
+- Ở dev, 2 trong 5 chuyến đứng yên hoàn toàn và tập chỉ có 5 cảnh, nên ngưỡng dễ lệch; F1 dev 0,773 tụt còn 0,28 trên pool.
+- Nhãn ô được gán theo chuyến, riêng `0035` theo khung, sau khi xem 4/10 khung mỗi chuyến.
+- Cảnh cách nhau trên 50 m vẫn có thể cùng buổi thu và cùng thời tiết.
+
+### Kế hoạch thu bù (17 lượt cảnh)
+
+| Ưu tiên | Ô | Cần | Cách thu |
+|---|---|---:|---|
+| 1 | 4 bối cảnh × đêm | 8 | Mỗi bối cảnh 2 tuyến, có và không có đèn đường, hai buổi khác nhau |
+| 2 | 4 bối cảnh × dịu | 8 | Ngày u ám, mỗi bối cảnh 2 tuyến |
+| 3 | khu đi bộ × nắng | 1 | Một địa điểm khác `0928-0016` |
+
+Quy tắc nghiệm thu: đếm **cảnh**, không đếm ảnh; hai cảnh cách ít nhất 50 m **và** khác buổi thu; mỗi cảnh tối đa 10 khung; khi xe đứng yên chỉ giữ khung có vật thể động mới; ghi mã phiên, GPS, giờ, thời tiết lúc thu; kiểm GPS trước khi nhận lô. Tự thu cần xin phép địa điểm và che mặt, biển số.
+
+**Kiểm chứng tiếp:** người thứ hai gán lại 60 cặp và đo Cohen's kappa; thay nối chuỗi bằng complete-linkage; thêm so khớp vật thể động (detector) bên cạnh đặc trưng nền; tăng số cảnh dev.
+
+## Demo và đóng góp
+
+**Demo 3 phút:** (1) chạy `05_analyze.py`; (2) chạy `validate.py`; (3) mở ma trận và ô `khu đi bộ × nắng`; (4) mở ảnh `0017`/`0018` và dòng đầu `gps_scene_check.csv`; (5) giải thích ca sai `pool-12`.
+
+**Giải thích ca sai `pool-12`:** cùng giao lộ, đèn và đường giống hệt nên cosine cao; nhưng ảnh trái có xe đen và xe trắng, ảnh phải có xe van trắng ở xa. Xóa một ảnh sẽ mất nhãn xe.
+
+| Thành viên | Việc đã làm |
+|---|---|
+| Nguyễn Thanh Thản (2A202603202) | [ĐIỀN] |
+| Nguyễn Đại (2A202603072) | [ĐIỀN] |
+| Phan Thanh Hào (2A202603165) | [ĐIỀN] |
+| Đào Quang Tuấn (2A202603194), trưởng nhóm | [ĐIỀN] |
+
+**Khai báo dùng AI:** Claude Code viết mã, tải dữ liệu, gán nhãn mắt lần đầu và soạn báo cáo. Nhóm kiểm lại quyền sử dụng (`rights_checked_by`), nhãn và số liệu trước khi nộp.
+
+
+> Bài thử nghiệm trước của nhóm trên 9 ảnh mô phỏng được giữ nguyên trong [bai_cu_mo_phong/](bai_cu_mo_phong/); số liệu hai bài độc lập.

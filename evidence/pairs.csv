@@ -1,7 +1,61 @@
 left_id,right_id,grouped,near_duplicate,reference
-img-000001,img-000002,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
-img-000001,img-000003,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
-img-000002,img-000003,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
-img-000004,img-000005,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
-img-000006,img-000007,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
-img-000008,img-000009,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+k-0926-0017-0066,k-0926-0018-0146,true,false,evidence/pair_labels.csv#pool-01
+k-0928-0034-0035,k-0928-0034-0045,false,false,evidence/pair_labels.csv#pool-02
+k-0928-0016-0061,k-0928-0016-0076,true,true,evidence/pair_labels.csv#pool-03
+k-0926-0057-0126,k-0926-0057-0131,true,false,evidence/pair_labels.csv#pool-04
+k-0926-0060-0048,k-0926-0060-0053,true,true,evidence/pair_labels.csv#pool-05
+k-0926-0017-0046,k-0926-0017-0051,true,false,evidence/pair_labels.csv#pool-06
+k-0926-0064-0268,k-0926-0064-0273,false,false,evidence/pair_labels.csv#pool-07
+k-0926-0001-0038,k-0926-0001-0043,true,false,evidence/pair_labels.csv#pool-08
+k-0926-0002-0065,k-0926-0002-0070,false,false,evidence/pair_labels.csv#pool-09
+k-0926-0002-0035,k-0926-0002-0060,false,false,evidence/pair_labels.csv#pool-10
+k-0928-0016-0071,k-0928-0016-0081,true,true,evidence/pair_labels.csv#pool-11
+k-0926-0017-0036,k-0926-0018-0146,true,false,evidence/pair_labels.csv#pool-12
+k-0926-0001-0033,k-0926-0001-0038,false,false,evidence/pair_labels.csv#pool-13
+k-0926-0019-0384,k-0926-0019-0404,false,false,evidence/pair_labels.csv#pool-14
+k-0926-0017-0066,k-0926-0018-0126,true,false,evidence/pair_labels.csv#pool-15
+k-0926-0017-0071,k-0926-0018-0151,true,false,evidence/pair_labels.csv#pool-16
+k-0926-0001-0033,k-0926-0001-0053,false,false,evidence/pair_labels.csv#pool-17
+k-0926-0070-0346,k-0926-0070-0381,false,false,evidence/pair_labels.csv#pool-18
+k-0926-0060-0048,k-0926-0060-0063,true,true,evidence/pair_labels.csv#pool-19
+k-0926-0017-0081,k-0926-0018-0146,true,false,evidence/pair_labels.csv#pool-20
+k-0926-0005-0091,k-0926-0005-0106,false,false,evidence/pair_labels.csv#pool-21
+k-0926-0005-0096,k-0926-0005-0101,false,false,evidence/pair_labels.csv#pool-22
+k-0926-0060-0033,k-0926-0060-0048,true,false,evidence/pair_labels.csv#pool-23
+k-0926-0017-0076,k-0926-0018-0126,true,false,evidence/pair_labels.csv#pool-24
+k-0926-0002-0045,k-0926-0002-0050,false,false,evidence/pair_labels.csv#pool-25
+k-0926-0070-0366,k-0926-0070-0371,true,false,evidence/pair_labels.csv#pool-26
+k-0926-0017-0081,k-0926-0018-0116,true,false,evidence/pair_labels.csv#pool-27
+k-0926-0005-0086,k-0926-0005-0091,false,true,evidence/pair_labels.csv#pool-28
+k-0926-0057-0116,k-0926-0057-0161,true,false,evidence/pair_labels.csv#pool-29
+k-0928-0016-0066,k-0928-0016-0086,true,false,evidence/pair_labels.csv#pool-30
+k-0926-0018-0131,k-0926-0018-0141,true,false,evidence/pair_labels.csv#pool-31
+k-0926-0060-0068,k-0926-0060-0073,true,true,evidence/pair_labels.csv#pool-32
+k-0926-0035-0033,k-0926-0035-0048,false,false,evidence/pair_labels.csv#pool-33
+k-0926-0002-0040,k-0926-0002-0045,false,true,evidence/pair_labels.csv#pool-34
+k-0926-0015-0021,k-0926-0015-0041,true,false,evidence/pair_labels.csv#pool-35
+k-0928-0016-0066,k-0928-0016-0101,true,false,evidence/pair_labels.csv#pool-36
+k-0926-0017-0071,k-0926-0018-0126,true,false,evidence/pair_labels.csv#pool-37
+k-0926-0015-0006,k-0926-0015-0031,true,false,evidence/pair_labels.csv#pool-38
+k-0926-0002-0060,k-0926-0002-0065,true,false,evidence/pair_labels.csv#pool-39
+k-0926-0060-0043,k-0926-0060-0063,true,true,evidence/pair_labels.csv#pool-40
+k-0926-0001-0028,k-0926-0001-0068,false,false,evidence/pair_labels.csv#pool-41
+k-0926-0002-0050,k-0926-0002-0055,false,false,evidence/pair_labels.csv#pool-42
+k-0926-0017-0056,k-0926-0017-0061,true,false,evidence/pair_labels.csv#pool-43
+k-0926-0035-0038,k-0926-0035-0043,false,false,evidence/pair_labels.csv#pool-44
+k-0926-0017-0076,k-0926-0017-0081,true,true,evidence/pair_labels.csv#pool-45
+k-0926-0002-0035,k-0926-0002-0070,false,false,evidence/pair_labels.csv#pool-46
+k-0926-0057-0146,k-0926-0057-0161,true,false,evidence/pair_labels.csv#pool-47
+k-0926-0017-0061,k-0926-0018-0136,true,false,evidence/pair_labels.csv#pool-48
+k-0926-0070-0336,k-0926-0070-0341,false,true,evidence/pair_labels.csv#pool-49
+k-0926-0057-0121,k-0926-0057-0156,true,false,evidence/pair_labels.csv#pool-50
+k-0926-0017-0076,k-0926-0018-0116,true,false,evidence/pair_labels.csv#pool-51
+k-0926-0018-0136,k-0926-0018-0151,true,false,evidence/pair_labels.csv#pool-52
+k-0926-0057-0131,k-0926-0057-0141,true,false,evidence/pair_labels.csv#pool-53
+k-0926-0017-0061,k-0926-0018-0146,true,false,evidence/pair_labels.csv#pool-54
+k-0926-0017-0066,k-0926-0018-0151,true,false,evidence/pair_labels.csv#pool-55
+k-0926-0017-0051,k-0926-0017-0061,true,false,evidence/pair_labels.csv#pool-56
+k-0926-0070-0336,k-0926-0070-0351,false,false,evidence/pair_labels.csv#pool-57
+k-0926-0017-0036,k-0926-0017-0081,true,false,evidence/pair_labels.csv#pool-58
+k-0926-0018-0121,k-0926-0018-0126,true,false,evidence/pair_labels.csv#pool-59
+k-0926-0018-0111,k-0926-0018-0131,true,false,evidence/pair_labels.csv#pool-60

@@ -1,0 +1,7 @@
+left_id,right_id,grouped,near_duplicate,reference
+img-000001,img-000002,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+img-000001,img-000003,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+img-000002,img-000003,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+img-000004,img-000005,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+img-000006,img-000007,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv
+img-000008,img-000009,true,true,dataset/PROVENANCE.md and analysis/candidate_pairs.csv

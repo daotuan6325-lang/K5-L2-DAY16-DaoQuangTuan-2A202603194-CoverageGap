@@ -1,0 +1,364 @@
+{
+ "n_pool": 150,
+ "n_dev": 50,
+ "exact_dupes_sha256": 0,
+ "pool_drives": 15,
+ "pool_scenes_verified": 14,
+ "merged_by_gps": [
+  [
+   "2011_09_26_drive_0017",
+   "2011_09_26_drive_0018",
+   0.1
+  ]
+ ],
+ "dev_pool_min_distance_m": 76.4,
+ "pairs_total": {
+  "dev": 45,
+  "pool": 60
+ },
+ "near_duplicate_strict": {
+  "phash": {
+   "threshold": 8.0,
+   "dev": {
+    "tp": 12,
+    "fp": 4,
+    "fn": 5,
+    "tn": 24,
+    "precision": 0.75,
+    "recall": 0.706,
+    "f1": 0.727
+   },
+   "pool_direct": {
+    "tp": 9,
+    "fp": 15,
+    "fn": 1,
+    "tn": 35,
+    "precision": 0.375,
+    "recall": 0.9,
+    "f1": 0.529
+   },
+   "pool_grouped": {
+    "tp": 9,
+    "fp": 30,
+    "fn": 1,
+    "tn": 20,
+    "precision": 0.231,
+    "recall": 0.9,
+    "f1": 0.367
+   },
+   "pool_groups": 85,
+   "vs_verified_scene": {
+    "tp": 349,
+    "fp": 0,
+    "fn": 426,
+    "tn": 10400,
+    "precision": 1.0,
+    "recall": 0.45,
+    "f1": 0.621
+   },
+   "cross_drive_merges": 90,
+   "cross_scene_merges": 0
+  },
+  "dinov2": {
+   "threshold": 0.9434,
+   "dev": {
+    "tp": 17,
+    "fp": 10,
+    "fn": 0,
+    "tn": 18,
+    "precision": 0.63,
+    "recall": 1.0,
+    "f1": 0.773
+   },
+   "pool_direct": {
+    "tp": 7,
+    "fp": 30,
+    "fn": 3,
+    "tn": 20,
+    "precision": 0.189,
+    "recall": 0.7,
+    "f1": 0.298
+   },
+   "pool_grouped": {
+    "tp": 7,
+    "fp": 33,
+    "fn": 3,
+    "tn": 17,
+    "precision": 0.175,
+    "recall": 0.7,
+    "f1": 0.28
+   },
+   "pool_groups": 64,
+   "vs_verified_scene": {
+    "tp": 444,
+    "fp": 0,
+    "fn": 331,
+    "tn": 10400,
+    "precision": 1.0,
+    "recall": 0.573,
+    "f1": 0.728
+   },
+   "cross_drive_merges": 100,
+   "cross_scene_merges": 0
+  }
+ },
+ "near_duplicate_loose": {
+  "phash": {
+   "threshold": 16.0,
+   "dev": {
+    "tp": 26,
+    "fp": 3,
+    "fn": 1,
+    "tn": 15,
+    "precision": 0.897,
+    "recall": 0.963,
+    "f1": 0.929
+   },
+   "pool_direct": {
+    "tp": 38,
+    "fp": 10,
+    "fn": 1,
+    "tn": 11,
+    "precision": 0.792,
+    "recall": 0.974,
+    "f1": 0.874
+   },
+   "pool_grouped": {
+    "tp": 38,
+    "fp": 16,
+    "fn": 1,
+    "tn": 5,
+    "precision": 0.704,
+    "recall": 0.974,
+    "f1": 0.817
+   },
+   "pool_groups": 38,
+   "vs_verified_scene": {
+    "tp": 589,
+    "fp": 740,
+    "fn": 186,
+    "tn": 9660,
+    "precision": 0.443,
+    "recall": 0.76,
+    "f1": 0.56
+   },
+   "cross_drive_merges": 840,
+   "cross_scene_merges": 740
+  },
+  "dinov2": {
+   "threshold": 0.9434,
+   "dev": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 0,
+    "tn": 18,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "pool_direct": {
+    "tp": 34,
+    "fp": 3,
+    "fn": 5,
+    "tn": 18,
+    "precision": 0.919,
+    "recall": 0.872,
+    "f1": 0.895
+   },
+   "pool_grouped": {
+    "tp": 35,
+    "fp": 5,
+    "fn": 4,
+    "tn": 16,
+    "precision": 0.875,
+    "recall": 0.897,
+    "f1": 0.886
+   },
+   "pool_groups": 64,
+   "vs_verified_scene": {
+    "tp": 444,
+    "fp": 0,
+    "fn": 331,
+    "tn": 10400,
+    "precision": 1.0,
+    "recall": 0.573,
+    "f1": 0.728
+   },
+   "cross_drive_merges": 100,
+   "cross_scene_merges": 0
+  }
+ },
+ "chosen_on_dev": "dinov2",
+ "coverage": [
+  {
+   "cell": "do_thi__nang",
+   "images": 70,
+   "near_dup_groups": 24,
+   "drives": 7,
+   "scenes": 6,
+   "image_quota_ok": true,
+   "scene_target": 2,
+   "missing_scenes": 0
+  },
+  {
+   "cell": "do_thi__diu",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "do_thi__dem",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "dan_cu__nang",
+   "images": 14,
+   "near_dup_groups": 14,
+   "drives": 2,
+   "scenes": 2,
+   "image_quota_ok": true,
+   "scene_target": 2,
+   "missing_scenes": 0
+  },
+  {
+   "cell": "dan_cu__diu",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "dan_cu__dem",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "duong_truong__nang",
+   "images": 30,
+   "near_dup_groups": 9,
+   "drives": 3,
+   "scenes": 3,
+   "image_quota_ok": true,
+   "scene_target": 2,
+   "missing_scenes": 0
+  },
+  {
+   "cell": "duong_truong__diu",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "duong_truong__dem",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "khu_di_bo__nang",
+   "images": 10,
+   "near_dup_groups": 1,
+   "drives": 1,
+   "scenes": 1,
+   "image_quota_ok": true,
+   "scene_target": 2,
+   "missing_scenes": 1
+  },
+  {
+   "cell": "khu_di_bo__diu",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "khu_di_bo__dem",
+   "images": 0,
+   "near_dup_groups": 0,
+   "drives": 0,
+   "scenes": 0,
+   "image_quota_ok": false,
+   "scene_target": 2,
+   "missing_scenes": 2
+  },
+  {
+   "cell": "unknown",
+   "images": 26,
+   "near_dup_groups": 16,
+   "drives": 3,
+   "scenes": 3,
+   "image_quota_ok": null,
+   "scene_target": null,
+   "missing_scenes": null
+  }
+ ],
+ "missing_total_scene_slots": 17,
+ "cells_ok_by_images": 4,
+ "cells_ok_by_scenes": 3,
+ "sensitivity": {
+  "image>=10": 4,
+  "image>=20": 2,
+  "scene>=1": 4,
+  "scene>=2": 3,
+  "scene>=3": 2
+ },
+ "groups_per_drive": {
+  "2011_09_26_drive_0001": 5,
+  "2011_09_26_drive_0002": 6,
+  "2011_09_26_drive_0005": 10,
+  "2011_09_26_drive_0017": 1,
+  "2011_09_26_drive_0018": 1,
+  "2011_09_26_drive_0057": 1,
+  "2011_09_26_drive_0060": 1,
+  "2011_09_26_drive_0015": 1,
+  "2011_09_26_drive_0027": 3,
+  "2011_09_26_drive_0070": 5,
+  "2011_09_26_drive_0019": 6,
+  "2011_09_26_drive_0035": 10,
+  "2011_09_26_drive_0064": 10,
+  "2011_09_28_drive_0016": 1,
+  "2011_09_28_drive_0034": 4
+ },
+ "stationary": {
+  "drives": 6,
+  "images": 60,
+  "scenes": 5,
+  "list": [
+   "2011_09_26_drive_0017",
+   "2011_09_26_drive_0018",
+   "2011_09_26_drive_0057",
+   "2011_09_26_drive_0060",
+   "2011_09_28_drive_0016",
+   "2011_09_28_drive_0034"
+  ]
+ }
+}

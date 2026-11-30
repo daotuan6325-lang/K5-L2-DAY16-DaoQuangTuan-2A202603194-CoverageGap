@@ -4,23 +4,23 @@
   "track": "D",
   "status": "completed",
   "protocol": {
-    "pool": "synthetic-road-scenes-v1",
+    "pool": "KITTI Raw image_02: 15 chuyến x 10 khung liên tiếp (nhịp 0,5 s), seed 16, 150 ảnh",
     "evaluation_unit": "scene",
     "baseline": {
-      "name": "Đếm số ảnh trong từng ô độ phủ trước khi gộp",
+      "name": "Đếm ảnh trước khi gộp (ô đủ khi có ít nhất 10 ảnh)",
       "seed": null
     },
     "proposed": {
-      "name": "Đếm số scene duy nhất sau khi gộp SHA-256 và dHash",
+      "name": "Đếm cảnh độc lập đã xác minh sau khi gộp (ô đủ khi có ít nhất 2 cảnh)",
       "seed": null
     },
-    "split_rule": "So sánh hai cách đếm trên cùng 9 ảnh mô phỏng và cùng 6 ô thời điểm × thời tiết.",
-    "verification_rule": "Mỗi cặp ứng viên được đối chiếu với biến đổi đã ghi trong provenance và kiểm bằng mắt.",
+    "split_rule": "Tách theo chuyến: 15 chuyến pool, 5 chuyến dev; khoảng cách GPS dev-pool nhỏ nhất 76,4 m. Hai cách đếm dùng cùng 150 ảnh và cùng 12 ô.",
+    "verification_rule": "Cảnh: mã chuyến chính thức KITTI, gộp thêm khi GPS hai chuyến cách dưới 50 m. Gần trùng: kiểm bằng mắt 60 cặp pool, không xem điểm thuật toán.",
     "scene_basis": "verified",
     "coverage_axes": [
-      "thoi_diem",
-      "thoi_tiet"
+      "boi_canh",
+      "anh_sang"
     ],
-    "grouping_rule": "Gộp ảnh có cùng SHA-256 hoặc dHash Hamming <= 5; scene cuối được xác minh bằng provenance."
+    "grouping_rule": "scene_id dùng cho độ phủ = mã chuyến đã xác minh + kiểm GPS. Cột grouped trong pairs.csv = cụm ảnh gần trùng DINOv2-small (cosine >= 0,9434, ngưỡng chọn trên dev, thành phần liên thông), chỉ là ước lượng và không dùng để đếm cảnh."
   }
 }
