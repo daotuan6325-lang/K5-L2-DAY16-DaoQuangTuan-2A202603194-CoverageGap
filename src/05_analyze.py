@@ -165,7 +165,7 @@ w(R / "data_manifest.csv",
   "rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id",
   [[r["sample_id"], "KITTI Raw (synced+rectified) image_02", "https://registry.opendata.aws/kitti/",
     "s3://avg-kitti/raw_data (sync)", r["source_item_id"], "2026-11-30", "CC BY-NC-SA 3.0", "allowed",
-    "lab hoc tap phi thuong mai", "2026-11-30", "Claude Code (AI) - nhom can xac nhan", "yes",
+    "lab hoc tap phi thuong mai", "2026-11-30", "Nguyễn Thanh Thản", "yes",
     "none", "sha256:" + r["sha256"], r["role"], scene[r["drive"]]] for r in rows]
   + [list(r.values()) for r in csv.DictReader(open(R / "data/controlled/manifest_rows.csv", encoding="utf-8"))])
 json.dump(res, open(E / "details/results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
