@@ -181,12 +181,12 @@ Quy tắc nghiệm thu: đếm **cảnh**, không đếm ảnh; hai cảnh cách
 
 **Giải thích ca sai `pool-12`:** cùng giao lộ, đèn và đường giống hệt nên cosine cao; nhưng ảnh trái có xe đen và xe trắng, ảnh phải có xe van trắng ở xa. Xóa một ảnh sẽ mất nhãn xe.
 
-| Thành viên | Việc đã làm |
-|---|---|
-| Nguyễn Thanh Thản (2A202603202) | [ĐIỀN] |
-| Nguyễn Đại (2A202603072) | [ĐIỀN] |
-| Phan Thanh Hào (2A202603165) | [ĐIỀN] |
-| Đào Quang Tuấn (2A202603194), trưởng nhóm | [ĐIỀN] |
+| Thành viên | Đóng góp ở bài mô phỏng (theo BAO_CAO.md) | Phần phụ trách ở bài KITTI |
+|---|---|---|
+| Nguyễn Thanh Thản (2A202603202) | Dữ liệu, nguồn gốc, quyền sử dụng và manifest | Dữ liệu và quyền: `data_manifest.csv`, giấy phép, tách dev/pool |
+| Nguyễn Đại (2A202603072) | SHA-256, dHash, gom nhóm và chạy các ngưỡng | Thuật toán gộp: SHA-256, pHash, DINOv2, ngưỡng trên dev |
+| Phan Thanh Hào (2A202603165) | Metadata, quota, observations và bảng lỗ hổng độ phủ | Độ phủ: `quota.csv`, `observations.csv`, ma trận, kế hoạch thu bù |
+| Đào Quang Tuấn (2A202603194), trưởng nhóm | Kiểm bằng mắt, validator, báo cáo và demo | Kiểm chứng: cặp gần trùng, GPS, validator, báo cáo, demo |
 
 **Khai báo dùng AI:** Claude Code viết mã, tải dữ liệu, gán nhãn mắt lần đầu và soạn báo cáo. Nhóm kiểm lại quyền sử dụng (`rights_checked_by`), nhãn và số liệu trước khi nộp.
 
