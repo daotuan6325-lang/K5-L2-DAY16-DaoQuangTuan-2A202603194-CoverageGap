@@ -10,7 +10,8 @@
 - [x] Đã có URL repository:
   https://github.com/daotuan6325-lang/K5-L2-DAY16-DaoQuangTuan-2A202603194-CoverageGap
 - [ ] Xác nhận mã nhóm chính thức với giảng viên; sửa `group_id` nếu cần.
-- [ ] Đẩy nội dung lên repository và thử link ở cửa sổ ẩn danh.
+- [x] Đã đẩy nội dung lên nhánh `main` của repository.
+- [ ] Thử mở link repository ở cửa sổ ẩn danh để xác nhận quyền xem.
 - [ ] Dán link repo/notebook vào kênh nộp bài theo thông báo của Lab Coach.
 - [ ] Xác nhận giảng viên chấp nhận dữ liệu mô phỏng cho bài này.
 
