@@ -1,6 +1,6 @@
 # Day 16 · Đề D · Tìm lỗ hổng độ phủ bị che bởi ảnh gần trùng
 
-Nhóm `NHOM-D-DAO-QUANG-TUAN` · [submission.json](submission.json) · [data_manifest.csv](data_manifest.csv)
+Nhóm `194` · [submission.json](submission.json) · [data_manifest.csv](data_manifest.csv)
 
 Bài gồm hai phần: **(1) phép thử có kiểm soát** trên 9 ảnh mô phỏng đã biết đáp án, để biết bộ dò bắt được biến đổi nào; **(2) thí nghiệm chính** trên 150 ảnh KITTI thật, để tìm lỗ hổng độ phủ. Mọi số trong bảng kết quả chính là của phần 2.
 
